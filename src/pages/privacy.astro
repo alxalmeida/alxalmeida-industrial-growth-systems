@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { privacy } from '../content/site';
+---
+<BaseLayout title={`${privacy.title} — Industrial Growth Systems`} description={privacy.description} noindex>
+  <Header />
+  <main id="main" tabindex="-1" class="section">
+    <div class="container prose">
+      <h1>{privacy.title}</h1>
+      <p class="warn" role="note"><strong>{privacy.warning}</strong></p>
+      {privacy.sections.map((s) => (<><h2>{s.title}</h2><p>{s.text}</p></>))}
+      <p><a href="/">{privacy.back}</a></p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .prose { max-width: 46rem; }
+  .prose h1 { font-size: var(--fs-h2); }
+  .prose h2 { font-size: var(--fs-lg); margin-top: var(--space-6); }
+  .warn { border: 2px dashed #fbbf24; background: rgb(251 191 36 / 0.1); padding: var(--space-4); border-radius: var(--radius-sm); }
+</style>

@@ -1,0 +1,29 @@
+---
+import { how } from '../content/site';
+---
+<section class="section section--alt" id={how.id} aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{how.eyebrow}</span>
+      <h2 id="how-title">{how.title}</h2>
+    </div>
+    <ol class="steps">
+      {how.steps.map((s, i) => (
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); counter-reset: s; }
+  .step { position: relative; padding: var(--space-5); border-left: 2px solid var(--color-accent); background: var(--color-surface); border-radius: 0 var(--radius) var(--radius) 0; }
+  .step p { color: var(--color-text-muted); margin: 0; }
+  .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; margin-bottom: var(--space-3); }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 70rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
+</style>

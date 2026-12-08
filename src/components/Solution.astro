@@ -1,0 +1,26 @@
+---
+import { solution } from '../content/site';
+import Illustration from './Illustration.astro';
+import Icon from './Icon.astro';
+---
+<section class="section" id={solution.id} aria-labelledby="solution-title">
+  <div class="container grid">
+    <div class="media-slot reveal" data-slot="solution"><Illustration variant="board" alt={solution.imageAlt} /></div>
+    <div class="reveal">
+      <span class="eyebrow">{solution.eyebrow}</span>
+      <h2 id="solution-title">{solution.title}</h2>
+      <p class="lead">{solution.lead}</p>
+      <ul class="points">
+        {solution.points.map((p) => <li><Icon name="check" size={20} class="tick" /><span>{p}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: var(--space-7); align-items: center; }
+  .points { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+  .points li { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .points :global(.tick) { color: var(--color-accent); flex: none; margin-top: 4px; }
+  @media (min-width: 56rem) { .grid { grid-template-columns: 0.9fr 1.1fr; } }
+</style>

@@ -1,0 +1,41 @@
+/* Design tokens — pas hier kleuren, ruimtes en typografie aan. */
+:root {
+  --color-bg: #0b1626;          /* navy */
+  --color-bg-alt: #101d30;      /* iets lichter navy */
+  --color-surface: #16253b;     /* kaarten */
+  --color-surface-2: #1c2e48;
+  --color-border: #2a3d59;
+  --color-text: #ffffff;
+  --color-text-muted: #b4c0d2;  /* contrast >= 7:1 op bg */
+  --color-accent: #4ade80;      /* subtiel groen */
+  --color-accent-strong: #22c55e;
+  --color-accent-ink: #062b16;  /* tekst op groene knop */
+  --color-error: #ff9b9b;
+  --color-focus: #fde68a;
+
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --container: 1120px;
+  --header-h: 64px;
+
+  --fs-sm: 0.9rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-h3: 1.2rem;
+  --fs-h2: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  --fs-h1: clamp(2.1rem, 1.3rem + 3.8vw, 3.6rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

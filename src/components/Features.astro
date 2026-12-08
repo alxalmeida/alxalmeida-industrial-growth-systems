@@ -1,0 +1,32 @@
+---
+import { features } from '../content/site';
+import Icon from './Icon.astro';
+---
+<section class="section" id={features.id} aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{features.eyebrow}</span>
+      <h2 id="features-title">{features.title}</h2>
+      <p class="lead">{features.lead}</p>
+    </div>
+    <ul class="cards">
+      {features.items.map((i) => (
+        <li class="card reveal">
+          <span class="ico"><Icon name={i.icon} /></span>
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: var(--space-5); }
+  .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-5); }
+  .card:hover { border-color: var(--color-accent); }
+  .card p { color: var(--color-text-muted); margin: 0; }
+  .ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: rgb(74 222 128 / 0.1); color: var(--color-accent); margin-bottom: var(--space-4); }
+  @media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+</style>

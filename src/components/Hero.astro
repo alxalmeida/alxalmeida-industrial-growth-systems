@@ -1,0 +1,28 @@
+---
+import { hero } from '../content/site';
+import Illustration from './Illustration.astro';
+import Icon from './Icon.astro';
+---
+<section class="hero">
+  <div class="container grid">
+    <div class="copy">
+      <span class="eyebrow">{hero.eyebrow}</span>
+      <h1>{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={hero.primary.href}>{hero.primary.label} <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--ghost" href={hero.secondary.href}>{hero.secondary.label}</a>
+      </div>
+      <p class="note">{hero.note}</p>
+    </div>
+    <div class="media-slot" data-slot="hero"><Illustration variant="platform" alt={hero.imageAlt} /></div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-7) var(--space-8); background: radial-gradient(ellipse 70% 60% at 85% 10%, rgb(74 222 128 / 0.07), transparent 60%); }
+  .grid { display: grid; gap: var(--space-7); align-items: center; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-5) var(--space-4); }
+  .note { font-size: var(--fs-sm); color: var(--color-text-muted); margin: 0; }
+  @media (min-width: 56rem) { .grid { grid-template-columns: 1.1fr 0.9fr; } .hero { padding-block: var(--space-8) var(--space-9); } }
+</style>

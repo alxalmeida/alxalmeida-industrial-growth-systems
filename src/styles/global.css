@@ -1,0 +1,64 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 var(--space-4); letter-spacing: -0.02em; font-weight: 700; }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; }
+p { margin: 0 0 var(--space-4); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+a:hover { color: #86efac; }
+ul { padding: 0; margin: 0; list-style: none; }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-8); }
+.section--alt { background: var(--color-bg-alt); border-block: 1px solid var(--color-border); }
+.eyebrow { display: inline-block; font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-accent); margin-bottom: var(--space-3); }
+.lead { font-size: var(--fs-lg); color: var(--color-text-muted); max-width: 60ch; }
+.section-head { max-width: 46rem; margin-bottom: var(--space-7); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--space-4); top: -100px; background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); z-index: 100; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: var(--space-4); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0.75rem 1.5rem; border-radius: var(--radius-sm);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; transition: background 0.2s var(--ease), transform 0.2s var(--ease), border-color 0.2s;
+}
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: #86efac; color: var(--color-accent-ink); transform: translateY(-1px); }
+.btn--ghost { border-color: var(--color-border); color: var(--color-text); background: transparent; }
+.btn--ghost:hover { border-color: var(--color-accent); color: var(--color-text); }
+
+/* Image slot: vervang de inhoud (SVG) later door <img> met echte foto. */
+.media-slot {
+  border: 1px solid var(--color-border); border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--color-surface), var(--color-bg-alt));
+  overflow: hidden; aspect-ratio: 4 / 3;
+}
+.media-slot > svg, .media-slot > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Subtiele reveal-animatie (zie Layout-script); zonder JS blijft alles zichtbaar. */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

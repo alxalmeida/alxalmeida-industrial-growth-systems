@@ -1,0 +1,96 @@
+---
+import { demo } from '../content/site';
+const f = demo.fields;
+---
+<section class="section section--alt" id={demo.id} aria-labelledby="demo-title">
+  <div class="container wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">{demo.eyebrow}</span>
+      <h2 id="demo-title">{demo.title}</h2>
+      <p class="lead">{demo.lead}</p>
+    </div>
+
+    <div class="panel reveal">
+      <p class="banner"><strong>{demo.banner}</strong></p>
+
+      <form id="demo-form" novalidate aria-labelledby="demo-title" data-messages={JSON.stringify(demo.errors)}>
+        <p id="demo-summary" class="summary" aria-live="polite"></p>
+
+        <div class="field">
+          <label for="company">{f.company.label} <span class="tag">({demo.required})</span></label>
+          <input id="company" name="company" type="text" autocomplete={f.company.autocomplete} required aria-describedby="err-company" />
+          <p class="error" id="err-company" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="contact">{f.contact.label} <span class="tag">({demo.required})</span></label>
+          <input id="contact" name="contact" type="text" autocomplete={f.contact.autocomplete} required aria-describedby="err-contact" />
+          <p class="error" id="err-contact" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">{f.email.label} <span class="tag">({demo.required})</span></label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete={f.email.autocomplete} placeholder={f.email.placeholder} required aria-describedby="err-email" />
+          <p class="error" id="err-email" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">{f.phone.label} <span class="tag">({demo.optional})</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete={f.phone.autocomplete} placeholder={f.phone.placeholder} aria-describedby="hint-phone err-phone" />
+          <p class="hint" id="hint-phone">{f.phone.hint}</p>
+          <p class="error" id="err-phone" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="situation">{f.situation.label} <span class="tag">({demo.optional})</span></label>
+          <textarea id="situation" name="situation" rows="4" aria-describedby="hint-situation"></textarea>
+          <p class="hint" id="hint-situation">{f.situation.hint}</p>
+        </div>
+
+        <div class="field">
+          <label for="goal">{f.goal.label} <span class="tag">({demo.optional})</span></label>
+          <textarea id="goal" name="goal" rows="4" aria-describedby="hint-goal"></textarea>
+          <p class="hint" id="hint-goal">{f.goal.hint}</p>
+        </div>
+
+        <button class="btn btn--primary" type="submit">{demo.submit}</button>
+      </form>
+
+      <div id="demo-success" class="success" role="status" tabindex="-1" hidden>
+        <h3>{demo.success.title}</h3>
+        <p>{demo.success.text}</p>
+        <button id="demo-again" type="button" class="btn btn--ghost">{demo.success.again}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { max-width: 46rem; }
+  .panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-5); }
+  @media (min-width: 40rem) { .panel { padding: var(--space-6); } }
+  .banner { background: rgb(74 222 128 / 0.1); border: 1px dashed var(--color-accent); color: var(--color-text); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-5); font-size: var(--fs-sm); }
+  .field { margin-bottom: var(--space-5); }
+  label { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+  .tag { font-weight: 400; color: var(--color-text-muted); font-size: var(--fs-sm); }
+  input, textarea { width: 100%; font: inherit; color: var(--color-text); background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.7rem 0.85rem; min-height: 48px; }
+  textarea { resize: vertical; }
+  input::placeholder { color: #8394ab; }
+  input:hover, textarea:hover { border-color: #3d5578; }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; }
+  input[aria-invalid='true'] { border-color: var(--color-error); }
+  .hint { font-size: var(--fs-sm); color: var(--color-text-muted); margin: var(--space-2) 0 0; }
+  .error { color: var(--color-error); font-size: var(--fs-sm); margin: var(--space-2) 0 0; font-weight: 500; }
+  .error:empty { display: none; }
+  .summary { color: var(--color-error); font-weight: 600; }
+  .summary:empty { display: none; }
+  .success { text-align: left; }
+  .success:focus { outline: none; }
+  .success p { color: var(--color-text-muted); }
+</style>
+
+<script>
+  import { initDemoForm } from '../scripts/demo-form';
+  const form = document.getElementById('demo-form') as HTMLFormElement | null;
+  if (form) initDemoForm(form, JSON.parse(form.dataset.messages ?? '{}'));
+</script>

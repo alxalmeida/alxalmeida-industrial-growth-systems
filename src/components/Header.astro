@@ -1,0 +1,66 @@
+---
+import { nav, site } from '../content/site';
+import Icon from './Icon.astro';
+const base = Astro.url.pathname === '/' ? '' : '/';
+const href = (h: string) => `${base}${h}`;
+---
+<a class="skip-link" href="#main">{nav.skip}</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label={site.name}>
+      <Icon name="logo" size={26} class="brand-icon" />
+      <span>{site.name}</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-open={nav.menuOpen} data-close={nav.menuClose} aria-label={nav.menuOpen}>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+    </button>
+    <nav id="site-nav" class="nav" aria-label={nav.ariaLabel}>
+      <ul>
+        {nav.items.map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}
+      </ul>
+      <a class="btn btn--primary" href={href(nav.cta.href)}>{nav.cta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgb(11 22 38 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-border); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); }
+  .brand { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+  .brand :global(.brand-icon) { color: var(--color-accent); }
+  .menu-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; background: transparent; color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-sm); cursor: pointer; }
+  .menu-btn :global(.i-close) { display: none; }
+  .menu-btn[aria-expanded='true'] :global(.i-close) { display: block; }
+  .menu-btn[aria-expanded='true'] :global(.i-open) { display: none; }
+
+  /* Mobiel: uitklapmenu */
+  .nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--color-bg); border-bottom: 1px solid var(--color-border); padding: var(--space-4) 1.25rem var(--space-5); display: none; flex-direction: column; gap: var(--space-3); }
+  .nav.is-open { display: flex; }
+  .nav ul { display: flex; flex-direction: column; }
+  .nav li a { display: block; padding: var(--space-3) 0; color: var(--color-text); text-decoration: none; font-weight: 500; }
+  .nav li a:hover { color: var(--color-accent); }
+
+  @media (min-width: 52rem) {
+    .menu-btn { display: none; }
+    .nav { position: static; display: flex; flex-direction: row; align-items: center; gap: var(--space-5); padding: 0; border: 0; background: none; }
+    .nav ul { flex-direction: row; gap: var(--space-5); }
+    .nav li a { padding: var(--space-2) 0; font-size: 0.97rem; }
+    .nav .btn { min-height: 42px; padding: 0.5rem 1.1rem; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', (open ? btn.dataset.close : btn.dataset.open) ?? '');
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+  }
+</script>
